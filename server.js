@@ -1,4 +1,5 @@
 require("dotenv").config();
+const authRoutes = require("./src/routes/auth.routes");
 
 const peticionesRoutes = require("./src/routes/peticiones.routes");
 
@@ -13,6 +14,7 @@ const APP_NAME =
 const APP_ENV = process.env.APP_ENV || "development";
 
 app.use("/api/peticiones", peticionesRoutes);
+app.use("/api/auth", authRoutes);
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(express.static(path.join(__dirname, "public")));
