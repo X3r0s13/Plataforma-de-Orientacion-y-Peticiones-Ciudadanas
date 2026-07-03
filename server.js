@@ -1,5 +1,6 @@
 require("dotenv").config();
 const authRoutes = require("./src/routes/auth.routes");
+const dashboardRoutes = require("./src/routes/dashboard.routes");
 
 const peticionesRoutes = require("./src/routes/peticiones.routes");
 
@@ -13,6 +14,7 @@ const APP_NAME =
   process.env.APP_NAME || "Plataforma de Orientación y Peticiones Ciudadanas";
 const APP_ENV = process.env.APP_ENV || "development";
 
+app.use("/api/dashboard", dashboardRoutes);
 app.use("/api/peticiones", peticionesRoutes);
 app.use("/api/auth", authRoutes);
 app.use(express.json());
